@@ -50,6 +50,12 @@ cp .env.example .env  # fill TELEGRAM_TOKEN and GEMINI_API_KEY
 python main.py
 ```
 
+Or run with Docker:
+```bash
+docker build -t fortune-teller-bot .
+docker run --rm --env-file .env -p 10000:10000 fortune-teller-bot
+```
+
 ---
 
 <br>
@@ -124,6 +130,12 @@ python -m venv .venv
 pip install -r requirements.txt
 copy .env.example .env   # TELEGRAM_TOKEN ve GEMINI_API_KEY ekle
 python main.py
+```
+
+Docker ile çalıştırmak için:
+```bash
+docker build -t fortune-teller-bot .
+docker run --rm --env-file .env -p 10000:10000 fortune-teller-bot
 ```
 
 Testleri çalıştırmak için:
