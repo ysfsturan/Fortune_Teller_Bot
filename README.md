@@ -1,52 +1,65 @@
-<div align="right">
-  <a href="#-english">🇬🇧 English</a> • <a href="#-türkçe">🇹🇷 Türkçe</a>
-</div>
+<h1 align="center">Fortune Teller Bot</h1>
 
-# 🇬🇧 English
+<p align="center">
+  Multimodal AI Telegram bot offering coffee cup photo readings, 3-card Tarot spreads, daily horoscopes, dream interpretation, and Yes/No oracle guidance.<br />
+  <em>Kahve fincanı fotoğrafı yorumlama, 3 kartlı Tarot açılımı, günlük burç, rüya tabiri ve Evet/Hayır sarkaçı sunan yapay zekâlı Telegram fal botu.</em>
+</p>
 
-# 🔮 Fortune Teller Bot
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.12%2B-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.12+" />
+  <img src="https://img.shields.io/badge/Google%20Gemini-Auto%20Flash%20%2B%20Vision-F38020?style=flat-square&logo=google&logoColor=white" alt="Google Gemini Flash + Vision" />
+  <img src="https://img.shields.io/badge/Telegram-Webhook%20%26%20Polling-26A5E4?style=flat-square&logo=telegram&logoColor=white" alt="Telegram Bot" />
+  <img src="https://img.shields.io/badge/Render-Web%20Service-46E3B7?style=flat-square&logo=render&logoColor=black" alt="Render" />
+  <img src="https://img.shields.io/badge/Docker-Ready-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker" />
+</p>
 
-![Python](https://img.shields.io/badge/Python-3.12%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![Gemini AI](https://img.shields.io/badge/Google%20Gemini-Auto%20Flash%20%2B%20Vision-orange?style=for-the-badge&logo=google)
-![Telegram](https://img.shields.io/badge/Telegram-Webhook%20%26%20Polling-26A5E4?style=for-the-badge&logo=telegram)
-![Render](https://img.shields.io/badge/Render-Web%20Service%20Blueprint-46E3B7?style=for-the-badge&logo=render)
-
-**Fortune Teller Bot** is an AI-powered multimodal Telegram bot combining real Tarot spreads, multimodal **coffee cup photo reading**, daily zodiac readings, dream interpretation, and Yes/No oracle guidance using **Google Gemini Flash** (with automatic model discovery & fallback).
-
-## ✨ What's New (v2.0)
-
-- ☕ **Coffee Cup Photo Reading (Gemini Vision):** Send a photo of your Turkish coffee cup and get an interpretation based on the visible shapes in the grounds.
-- 🃏 **Real 3-Card Tarot Spread (`/tarot`):** Draws 3 unique Major Arcana cards (Past / Present / Future, Upright or Reversed) and weaves them into a personalized reading.
-- 🌙 **Daily Tarot Card (`/gunun_karti`):** Deterministic daily card tied to each user and calendar day.
-- ✨ **12 Zodiac Signs & Buttons (`/burc`):** Interactive keyboard for all 12 signs + Turkish/English alias support.
-- ❓ **Yes/No Pendulum (`/evethayir`)** & 💭 **Dream Interpretation (`/ruya`)** with short-term conversation memory (`/sifirla` to reset).
-- 🌐 **Render Free Web Service Ready (`Webhook` + `/health`):** Bound to `$PORT` (`GET /health` returns `200 OK`) with secret-token verification on `/webhook`, plus optional **GitHub Actions Keep-Alive** (`RENDER_URL`) or standalone `--once` runner (`ENABLE_ACTIONS_POLLING=true`).
-- 🔄 **Auto Flash Model Discovery & Failover:** Queries active `Gemini Flash` models via REST API (zero heavy SDK dependencies) and seamlessly falls back if a model returns 404/429.
+<p align="center">
+  <a href="#english"><img src="https://img.shields.io/badge/Language-English-5E81AC?style=flat-square" alt="English" /></a>
+  <a href="#türkçe"><img src="https://img.shields.io/badge/Dil-T%C3%BCrk%C3%A7e-3B4252?style=flat-square" alt="Türkçe" /></a>
+</p>
 
 ---
 
-## 🛠️ Quick Setup (Render 24/7 or GitHub Actions Free)
+## English
 
-### Option A — Deploy 24/7 on Render (Recommended)
-1. Fork this repository to your GitHub account.
-2. On [Render.com](https://render.com), choose **New → Blueprint** (or **New → Web Service** using `render.yaml` / `python main.py`).
-3. Add **Environment Variables**:
-   - `TELEGRAM_TOKEN` = your bot token from [@BotFather](https://t.me/BotFather)
-   - `GEMINI_API_KEY` = your key from [Google AI Studio](https://aistudio.google.com/app/apikey)
-4. *(Optional anti-sleep keep-alive):* In your GitHub repo **Settings → Secrets and variables → Actions → Variables**, add `RENDER_URL` = `https://your-service.onrender.com` so the included `Fortune Teller Bot Runner` workflow pings `/health` every 14 minutes.
+### ✨ Features
+- **Coffee Cup Photo Reading (Gemini Vision):** Send a photo of your Turkish coffee cup to get an interpretation of shapes and symbols visible in the grounds.
+- **3-Card Tarot Spread (`/tarot`):** Draws 3 unique Major Arcana cards (**Past / Present / Future**, Upright or Reversed) tailored to your question.
+- **Daily Tarot Card (`/gunun_karti`):** Deterministic daily card energy tied to each user and calendar day.
+- **12 Zodiac Signs (`/burc`):** Interactive keyboard menu for all 12 signs with Turkish/English alias support.
+- **Yes/No Pendulum (`/evethayir`) &amp; Dream Interpretation (`/ruya`):** Fast oracle answers with short-term conversation memory (`/sifirla` to reset).
+- **Auto Gemini Flash Discovery &amp; Failover:** Queries active `Gemini Flash` models via lightweight REST requests and fails over cleanly on 404/429 responses.
+- **Render 24/7 Webhook &amp; Actions Runner:** Serves `/webhook` and `GET /health` on `$PORT` (`10000` in Docker), with optional GitHub Actions keep-alive (`RENDER_URL`) or standalone `--once` polling (`ENABLE_ACTIONS_POLLING=true`).
 
-### Option B — Run Free via GitHub Actions Only (No Render Needed)
-1. In your GitHub repo **Settings → Secrets and variables → Actions**:
-   - **Secrets:** `TELEGRAM_TOKEN` and `GEMINI_API_KEY`
-   - **Variables:** `ENABLE_ACTIONS_POLLING` = `true`
-2. Enable workflows under **Actions**; pending Telegram messages are processed automatically on schedule or anytime via **Run workflow**.
+### 💬 Telegram Commands
 
-### Option C — Local / Docker
+| Command | Description |
+| :--- | :--- |
+| `/start` | Starts the bot and opens the interactive menu |
+| `/tarot [question]` | Draws a 3-card Past / Present / Future Tarot spread |
+| `/gunun_karti` *(or `/kart`)* | Draws your deterministic daily Tarot card |
+| `/kahve` *(or send a photo)* | Multimodal Turkish coffee cup photo reading |
+| `/burc` *(or `/burc akrep`)* | Opens the 12-sign menu or fetches a zodiac reading |
+| `/evethayir <question>` | Mystic Yes/No pendulum response |
+| `/ruya <dream>` | Interprets symbols in your dream |
+| `/sifirla` | Clears short-term conversation memory |
+| `/yardim` | Shows usage guide |
+
+### 📋 Prerequisites
+- Telegram Bot Token from [@BotFather](https://t.me/BotFather)
+- Free API key from [Google AI Studio](https://aistudio.google.com/app/apikey)
+- Render account, GitHub Actions, Docker, or Python `3.12+`
+
+### 🚀 Quick Start
+- **Option A — Deploy 24/7 on Render (Recommended):** Fork this repo, create a Web Service from `render.yaml` on [Render.com](https://render.com), set `TELEGRAM_TOKEN` and `GEMINI_API_KEY`, and optionally set GitHub Actions variable `RENDER_URL` for 14-minute `/health` keep-alive pings.
+- **Option B — Serverless via GitHub Actions:** Set `TELEGRAM_TOKEN` + `GEMINI_API_KEY` in Secrets and `ENABLE_ACTIONS_POLLING=true` in Repository Variables, then enable the `Fortune Teller Bot Runner` workflow.
+- **Option C — Local / Docker:**
 ```bash
+git clone https://github.com/ysfsturan/Fortune_Teller_Bot.git
+cd Fortune_Teller_Bot
 python -m venv .venv
-# Windows: .venv\Scripts\Activate.ps1 | Linux/macOS: source .venv/bin/activate
 pip install -r requirements.txt
-cp .env.example .env  # fill TELEGRAM_TOKEN and GEMINI_API_KEY
+cp .env.example .env   # add TELEGRAM_TOKEN and GEMINI_API_KEY
 python main.py
 ```
 
@@ -56,77 +69,51 @@ docker build -t fortune-teller-bot .
 docker run --rm --env-file .env -p 10000:10000 fortune-teller-bot
 ```
 
----
-
-<br>
-
----
-
-# 🇹🇷 Türkçe
-
-# 🔮 Fortune Teller Bot (Yapay Zekâlı Telegram Falcısı)
-
-![Python](https://img.shields.io/badge/Python-3.12%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![Gemini AI](https://img.shields.io/badge/Google%20Gemini-Otomatik%20Flash%20%2B%20Vision-orange?style=for-the-badge&logo=google)
-![Telegram](https://img.shields.io/badge/Telegram-Webhook%20%26%20Polling-26A5E4?style=for-the-badge&logo=telegram)
-![Render](https://img.shields.io/badge/Render-Web%20Service%20Blueprint-46E3B7?style=for-the-badge&logo=render)
-
-**Fortune Teller Bot**, Telegram üzerinden **kahve fincanı fotoğrafı yorumlama**, gerçek 3 kartlı Tarot açılımı, günlük burç yorumları, rüya tabiri ve Evet/Hayır sarkaç yanıtları sunan yapay zekâ destekli çok modlu kişisel fal asistanıdır.
-
-## 🚀 Özellikler
-
-- ☕ **Fotoğrafla Kahve Falı (Gemini Vision):** Kapattığın kahve fincanının fotoğrafını doğrudan bota gönder; telvedeki sembolleri (yol, kalp, kuş, anahtar vb.) inceleyip yorumlasın.
-- 🃏 **3 Kartlı Tarot Açılımı (`/tarot`):** 22 Büyük Arkana destesinden **Geçmiş / Şimdi / Gelecek** için Düz veya Ters 3 kart çekip soruna özel yorum yazar.
-- 🌙 **Günün Kartı (`/gunun_karti`):** Sana ve bugüne özel gün boyu tutarlı tarot kartı enerjisi verir.
-- ✨ **12 Burç Yorumu (`/burc`):** Etkileşimli burç butonlarıyla tek dokunuşta günlük astroloji rehberliği sağlar.
-- ❓ **Evet / Hayır Sarkaçı (`/evethayir`) & 💭 Rüya Tabiri (`/ruya`):** Aklındaki sorular ve rüyalar için hızlı, kısa sohbet hafızalı (`/sifirla` ile temizlenir) yanıtlar sunar.
-- 🔄 **Otomatik Aktif Gemini Flash Keşfi:** Sabit eski model adlarına takılı kalmaz; Google AI üzerinden güncel `Flash` modellerini otomatik bulur, `404`/`429` durumunda sıradaki modele otomatik geçer.
-- ☁️ **Render Webhook + Sağlık Ucu (`/health`) & Actions Keep-Alive:** Render Free Web Service kapanmasın diye `$PORT` üzerinde `/health` ve güvenlik gizli anahtarlı (`/webhook`) HTTP sunucusu açar.
+Run unit tests:
+```bash
+python -m unittest discover -s tests -v
+```
 
 ---
 
-## 💬 Telegram Komutları
+## Türkçe
+
+### ✨ Özellikler
+- **Fotoğrafla Kahve Falı (Gemini Vision):** Kapattığın kahve fincanının fotoğrafını doğrudan bota gönder; telvedeki sembolleri inceleyip yorumlasın.
+- **3 Kartlı Tarot Açılımı (`/tarot`):** 22 Büyük Arkana destesinden **Geçmiş / Şimdi / Gelecek** için Düz veya Ters 3 kart çekip soruna özel yorum yazar.
+- **Günün Kartı (`/gunun_karti`):** Sana ve bugüne özel gün boyu tutarlı tarot kartı enerjisi verir.
+- **12 Burç Yorumu (`/burc`):** Etkileşimli burç butonlarıyla tek dokunuşta günlük astroloji rehberliği sağlar.
+- **Evet / Hayır Sarkaçı (`/evethayir`) &amp; Rüya Tabiri (`/ruya`):** Kısa sohbet hafızalı (`/sifirla` ile temizlenir) hızlı yanıtlar sunar.
+- **Otomatik Aktif Gemini Flash Keşfi:** Google AI üzerinden güncel `Flash` modellerini otomatik bulur; `404`/`429` durumunda sıradaki modele otomatik geçer.
+- **Render Webhook + Sağlık Ucu (`/health`) &amp; Actions Keep-Alive:** `$PORT` (Docker'da `10000`) üzerinde `/health` ve gizli doğrulamalı `/webhook` uçları açar.
+
+### 💬 Telegram Komutları
 
 | Komut | Açıklama |
-| --- | --- |
+| :--- | :--- |
 | `/start` | Botu başlatır ve etkileşimli ana menüyü açar |
 | `/tarot [soru]` | Geçmiş / Şimdi / Gelecek 3 kartlı Tarot açılımı yapar |
-| `/gunun_karti` (veya `/kart`) | Bugüne özel tarot kartını çeker |
+| `/gunun_karti` *(veya `/kart`)* | Bugüne özel tarot kartını çeker |
 | `/kahve` *(veya doğrudan fotoğraf)* | Kahve fincanı fotoğrafıyla görsel fal yorumu yapar |
-| `/burc` (veya `/burc akrep`) | Burç seçim menüsünü açar veya doğrudan yorum getirir |
+| `/burc` *(veya `/burc akrep`)* | Burç seçim menüsünü açar veya doğrudan yorum getirir |
 | `/evethayir <soru>` | Mistik sarkaçtan Evet / Hayır yanıtı alır |
 | `/ruya <rüya>` | Rüyandaki sembolleri yorumlar |
 | `/sifirla` | Sohbet geçmişini temizler |
 | `/yardim` | Kullanım rehberini gösterir |
 
----
+### 📋 Gereksinimler
+- [@BotFather](https://t.me/BotFather) üzerinden Telegram Bot Token
+- [Google AI Studio](https://aistudio.google.com/app/apikey) üzerinden Gemini API Anahtarı
+- Render hesabı, GitHub Actions, Docker veya Python `3.12+`
 
-## 🛠️ Kurulum ve Tekrar Aktifleştirme
-
-### Yöntem 1: Render.com Üzerinde 7/24 Çalıştırma (Önerilen)
-1. Bu depoyu hesabına Forkla veya doğrudan bağla.
-2. [Render.com](https://render.com) üzerinde **New → Web Service** (veya repo kökündeki [`render.yaml`](render.yaml) ile **Blueprint**) oluştur:
-   - **Build Command:** `pip install -r requirements.txt`
-   - **Start Command:** `python main.py`
-   - **Health Check Path:** `/health`
-3. **Environment Variables** alanına şu iki gizli bilgiyi ekle:
-   - `TELEGRAM_TOKEN` = [@BotFather](https://t.me/BotFather) üzerinden aldığın Telegram Bot Token
-   - `GEMINI_API_KEY` = [Google AI Studio](https://aistudio.google.com/app/apikey) üzerinden aldığın Gemini API Anahtarı
-4. Servis ayağa kalktığında `RENDER_EXTERNAL_URL` otomatik algılanır ve bot **Webhook** kipine geçip anında yanıt verir.
-5. **Uykuya Geçmesini Önleme (Keep-Alive):** GitHub deponda **Settings → Secrets and variables → Actions → Variables** içine `RENDER_URL` = `https://senin-servisin.onrender.com` eklersen, GitHub Actions her 14 dakikada bir `/health` adresine ping atarak servisi uyanık tutar.
-
-### Yöntem 2: Sadece GitHub Actions İle Ücretsiz Çalıştırma (Sunucusuz)
-Render kullanmak istemezsen GitHub Actions üzerinde de çalıştırabilirsin:
-1. GitHub deponda **Settings → Secrets and variables → Actions** altına:
-   - **Secrets:** `TELEGRAM_TOKEN`, `GEMINI_API_KEY`
-   - **Variables:** `ENABLE_ACTIONS_POLLING` = `true`
-2. **Actions → Fortune Teller Bot Runner** sekmesinden workflow'u etkinleştir (`python main.py --once` ile bekleyen mesajları düzenli olarak yanıtlar).
-
-### Yöntem 3: Kendi Bilgisayarında / Docker
+### 🚀 Kurulum ve Hızlı Başlangıç
+- **Yöntem 1 — Render.com Üzerinde 7/24 Çalıştırma (Önerilen):** Repoyu Fork'layıp [`render.yaml`](render.yaml) üzerinden Web Service oluşturun (`TELEGRAM_TOKEN`, `GEMINI_API_KEY`). Uykuya geçmemesi için GitHub **Variables** altına `RENDER_URL` eklerseniz Actions her 14 dakikada bir `/health` yoklaması atar.
+- **Yöntem 2 — Yalnızca GitHub Actions (Sunucusuz):** Secrets içine `TELEGRAM_TOKEN`, `GEMINI_API_KEY` ve Variables içine `ENABLE_ACTIONS_POLLING=true` ekleyip `Fortune Teller Bot Runner` iş akışını açın.
+- **Yöntem 3 — Kendi Bilgisayarında / Docker:**
 ```bash
+git clone https://github.com/ysfsturan/Fortune_Teller_Bot.git
+cd Fortune_Teller_Bot
 python -m venv .venv
-# Windows PowerShell: .venv\Scripts\Activate.ps1
-# Linux/macOS: source .venv/bin/activate
 pip install -r requirements.txt
 copy .env.example .env   # TELEGRAM_TOKEN ve GEMINI_API_KEY ekle
 python main.py
@@ -145,15 +132,41 @@ python -m unittest discover -s tests -v
 
 ---
 
-## ⚠️ Yasal Uyarı
+## 📁 Proje Yapısı / Project Structure
 
-Bu bot eğlence ve kişisel farkındalık amacıyla yapay zekâ dil ve görsel modelleri kullanılarak geliştirilmiştir; üretilen yanıtlar tıbbi, hukuki, psikolojik veya finansal tavsiye niteliği taşımaz.
+```text
+Fortune_Teller_Bot/
+├── .github/
+│   └── workflows/
+│       ├── bot-runner.yml      # Scheduled keep-alive / --once polling runner
+│       └── ci.yml              # Unit test CI workflow
+├── src/
+│   ├── bot.py                  # Core commands, vision & fortune handlers
+│   ├── config.py               # Environment & webhook configuration
+│   ├── gemini_client.py        # Gemini Flash auto-discovery & vision REST client
+│   ├── mystic_data.py          # Major Arcana cards & zodiac metadata
+│   ├── server.py               # HTTP /webhook & /health server
+│   └── telegram_client.py      # Telegram Bot API client
+├── tests/
+│   └── test_fortune_bot.py     # Unit tests
+├── .env.example
+├── .gitignore
+├── Dockerfile
+├── main.py
+├── render.yaml
+├── requirements.txt
+└── README.md
+```
+
+## ⚠️ Yasal Uyarı / Disclaimer
+
+Bu bot eğlence ve kişisel farkındalık amacıyla yapay zekâ dil ve görsel modelleri kullanılarak geliştirilmiştir; üretilen yanıtlar tıbbi, hukuki, psikolojik veya finansal tavsiye niteliği taşımaz.  
+*(Generated for entertainment and reflection only; responses do not constitute medical, legal, psychological, or financial advice.)*
 
 ---
 
-<div align="center">
-<i>Made with ❤️ by Yusuf Sami Turan</i><br><br>
-<a href="https://www.linkedin.com/in/yusufsamituran">
-  <img src="https://img.shields.io/badge/LinkedIn-Connect-blue?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn">
-</a>
-</div>
+<p align="center">
+  Made w/❤️ by <strong>Yusuf Sami Turan</strong> ·
+  <a href="https://ysfsturan.github.io/">Portfolio</a> ·
+  <a href="https://www.linkedin.com/in/yusufsamituran/">LinkedIn</a>
+</p>
